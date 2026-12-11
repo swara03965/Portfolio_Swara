@@ -1,5 +1,4 @@
 // Repo links per project name
-// Add Crewly's repo URL here when ready.
 const links = {
   "Smart Campus Connect":
     "https://github.com/swara03965/Campus_connect",
@@ -92,19 +91,11 @@ $("#projects").innerHTML = projects
             alt="${t} project preview"
             loading="lazy"
           />
-
-          <span class="num" data-par="0.06">${n}</span>
-
-          <span class="tx lbl">
-            <span>${t}</span>
-            <span>View project ↗</span>
-          </span>
         </a>
 
         <div class="pi rv">
-          <span class="lbl" style="color:var(--rose)">
-            Project ${n}
-          </span>
+
+          <span class="project-number">${n} / PROJECT</span>
 
           <h3>${t}</h3>
 
@@ -128,6 +119,7 @@ $("#projects").innerHTML = projects
           >
             GitHub ↗
           </a>
+
         </div>
 
       </article>

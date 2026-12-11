@@ -124,41 +124,45 @@
     grid-row: auto;
   }
 }
+
 /* Project Preview Images */
 .pv img {
+  display: block;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-position: top center;
+  object-fit: cover;
   object-position: center;
+  z-index: 0;
+  opacity: 1;
+  visibility: visible;
   transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-  z-index: 0;
 }
 
-/* Dark overlay for better number visibility */
+/* Disable old overlays */
+.pv::before,
 .pv::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.3);
-  z-index: 0;
-  pointer-events: none;
+  display: none;
 }
 
-/* Image zoom on hover */
+/* Hide old number and label overlays */
+.pv .num,
+.pv .tx {
+  display: none !important;
+}
+
+/* Image hover effect */
 .pv:hover img,
 .pv:focus-visible img {
-  transform: scale(1.06);
+  transform: scale(1.04);
 }
 
-/* Number above image */
-.pv .num {
-  z-index: 1;
-  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
-}
-
-/* Project labels */
-.pv .tx {
-  z-index: 2;
+/* Project number above project details */
+.project-number {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--yel);
+  margin-bottom: 14px;
 }
