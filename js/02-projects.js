@@ -1,8 +1,21 @@
-// Repo links per project name. Add Crewly's repo URL here when ready.
+// Repo links per project name
+// Add Crewly's repo URL here when ready.
 const links = {
-  "Smart Campus Connect": "https://github.com/swara03965/Campus_connect",
-  DevGlow: "https://github.com/swara03965/Devtool",
+  "Smart Campus Connect":
+    "https://github.com/swara03965/Campus_connect",
+
+  DevGlow:
+    "https://github.com/swara03965/Devtool",
 };
+
+// Project preview images
+const projectImages = {
+  Crewly: "/images/crewly.png",
+  "Smart Campus Connect": "/images/smart-campus.png",
+  DevGlow: "/images/devglow.png",
+};
+
+// Project data
 const projects = [
   [
     "01",
@@ -28,6 +41,7 @@ const projects = [
       "JWT",
     ],
   ],
+
   [
     "02",
     "Smart Campus Connect",
@@ -42,6 +56,7 @@ const projects = [
     ],
     ["Next.js", "Spring Boot", "PostgreSQL"],
   ],
+
   [
     "03",
     "DevGlow",
@@ -56,9 +71,66 @@ const projects = [
     ["JavaScript", "TypeScript", "VS Code Extension API"],
   ],
 ];
+
 $("#projects").innerHTML = projects
-  .map(
-    ([n, t, k, d, f, s]) =>
-      `<article class="proj"><a class="pv rv" href="${links[t] || GH}" target="_blank" rel="noopener noreferrer" aria-label="View ${t} on GitHub"><span class="num" data-par="0.06">${n}</span><span class="tx lbl"><span>${t}</span><span>View project ↗</span></span></a><div class="pi rv"><span class="lbl" style="color:var(--rose)">Project ${n}</span><h3>${t}</h3><p class="kick">${k}</p><p>${d}</p><ul>${f.map((x) => `<li>${x}</li>`).join("")}</ul><div class="stack">${s.map((x) => `<span>${x}</span>`).join("")}</div><a class="btn" href="${links[t] || GH}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></article>`,
-  )
+  .map(([n, t, k, d, f, s]) => {
+    const projectLink = links[t] || GH;
+    const projectImage = projectImages[t];
+
+    return `
+      <article class="proj">
+
+        <a
+          class="pv rv"
+          href="${projectLink}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View ${t} on GitHub"
+        >
+          <img
+            src="${projectImage}"
+            alt="${t} project preview"
+            loading="lazy"
+          />
+
+          <span class="num" data-par="0.06">${n}</span>
+
+          <span class="tx lbl">
+            <span>${t}</span>
+            <span>View project ↗</span>
+          </span>
+        </a>
+
+        <div class="pi rv">
+          <span class="lbl" style="color:var(--rose)">
+            Project ${n}
+          </span>
+
+          <h3>${t}</h3>
+
+          <p class="kick">${k}</p>
+
+          <p>${d}</p>
+
+          <ul>
+            ${f.map((feature) => `<li>${feature}</li>`).join("")}
+          </ul>
+
+          <div class="stack">
+            ${s.map((tech) => `<span>${tech}</span>`).join("")}
+          </div>
+
+          <a
+            class="btn"
+            href="${projectLink}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ↗
+          </a>
+        </div>
+
+      </article>
+    `;
+  })
   .join("");
