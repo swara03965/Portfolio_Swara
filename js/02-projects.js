@@ -1,5 +1,8 @@
 // Repo links per project name
 const links = {
+  Crewly:
+  "https://github.com/swara03965/Crewly.git",
+
   "Smart Campus Connect":
     "https://github.com/swara03965/Campus_connect",
 
