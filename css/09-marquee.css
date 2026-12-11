@@ -1,0 +1,56 @@
+/* marquee */
+#learning {
+  background: var(--deep);
+  color: var(--off);
+  padding-left: 0;
+  padding-right: 0;
+  overflow: hidden;
+}
+#learning .head {
+  padding: 0 clamp(20px, 5vw, 72px);
+  margin-bottom: 48px;
+}
+#learning .big {
+  color: var(--off);
+}
+.mq {
+  overflow: hidden;
+  border-block: 2px solid var(--yel);
+  padding: 14px 0;
+}
+.mq div {
+  display: flex;
+  width: max-content;
+  animation: mq 34s linear infinite;
+}
+.mq:nth-of-type(2) div {
+  animation-direction: reverse;
+  animation-duration: 42s;
+}
+.mq:hover div {
+  animation-play-state: paused;
+}
+.mq span {
+  font-family: var(--head);
+  text-transform: uppercase;
+  font-size: clamp(2rem, 6vw, 5rem);
+  padding: 0 0.5em;
+  white-space: nowrap;
+  color: var(--yel);
+}
+.mq:nth-of-type(2) span {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--rose);
+}
+.mq span::after {
+  content: "✦";
+  margin-left: 0.5em;
+  color: var(--off);
+  font-size: 0.5em;
+  vertical-align: middle;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}

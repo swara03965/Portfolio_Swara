@@ -1,0 +1,55 @@
+/* skills */
+#skills {
+  background: var(--off);
+}
+#skills .big {
+  color: var(--deep);
+}
+.sk {
+  margin-top: 56px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 2px solid var(--deep);
+}
+.row:last-child {
+  border-bottom: 2px solid var(--deep);
+}
+.row .lbl {
+  color: var(--bur);
+  padding-top: 12px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+.tag {
+  font-family: var(--head);
+  text-transform: uppercase;
+  font-size: clamp(1.1rem, 2.6vw, 2rem);
+  padding: 6px 16px;
+  border: 2px solid var(--deep);
+  color: var(--deep);
+  background: transparent;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+  cursor: default;
+}
+.tag:hover {
+  background: var(--bur);
+  color: var(--yel);
+  border-color: var(--bur);
+  transform: rotate(-2deg) translateY(-3px);
+}
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
