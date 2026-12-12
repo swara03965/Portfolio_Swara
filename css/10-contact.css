@@ -1,0 +1,62 @@
+/* contact */
+#contact {
+  background: var(--bur);
+  color: var(--off);
+  overflow: hidden;
+}
+#contact .big {
+  color: var(--yel);
+  font-size: clamp(2.2rem, 6.2vw, 5.2rem);
+}
+.ct {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 48px;
+  align-items: end;
+}
+.ct p {
+  max-width: 46ch;
+  line-height: 1.65;
+  color: var(--rose);
+  margin: 0;
+}
+.ctl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ctl a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(245, 240, 232, 0.3);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    padding 0.3s,
+    color 0.3s;
+}
+.ctl a:hover {
+  padding-left: 12px;
+  color: var(--yel);
+}
+.ctl li:first-child a {
+  border-top: 1px solid rgba(245, 240, 232, 0.3);
+}
+footer {
+  background: var(--deep);
+  color: var(--rose);
+  padding: 22px clamp(20px, 5vw, 72px);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+@media (max-width: 760px) {
+  .ct {
+    grid-template-columns: 1fr;
+  }
+}

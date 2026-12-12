@@ -1,0 +1,60 @@
+/* motion */
+.rv {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+#cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--yel);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 300;
+  transition:
+    width 0.25s,
+    height 0.25s,
+    margin 0.25s;
+  display: none;
+}
+#cur.big2 {
+  width: 56px;
+  height: 56px;
+  margin: -21px 0 0 -21px;
+}
+@media (hover: hover) and (pointer: fine) {
+  #cur {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+  .name em {
+    transform: none;
+  }
+  #cur {
+    display: none !important;
+  }
+}

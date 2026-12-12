@@ -1,0 +1,112 @@
+/* marquee */
+#learning {
+  background: var(--deep);
+  color: var(--off);
+  padding-left: 0;
+  padding-right: 0;
+  overflow: hidden;
+}
+#learning .head {
+  padding: 0 clamp(20px, 5vw, 72px);
+  margin-bottom: 48px;
+}
+#learning .big {
+  color: var(--off);
+}
+.mq {
+  overflow: hidden;
+  border-block: 2px solid var(--yel);
+  padding: 14px 0;
+}
+.mq div {
+  display: flex;
+  width: max-content;
+  animation: mq 34s linear infinite;
+}
+.mq:nth-of-type(2) div {
+  animation-direction: reverse;
+  animation-duration: 42s;
+}
+.mq:hover div {
+  animation-play-state: paused;
+}
+.mq span {
+  font-family: var(--head);
+  text-transform: uppercase;
+  font-size: clamp(2rem, 6vw, 5rem);
+  padding: 0 0.5em;
+  white-space: nowrap;
+  color: var(--yel);
+}
+.mq:nth-of-type(2) span {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--rose);
+}
+.mq span::after {
+  content: "✦";
+  margin-left: 0.5em;
+  color: var(--off);
+  font-size: 0.5em;
+  vertical-align: middle;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.now {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+  color: var(--rose);
+  margin: 24px 0 0;
+}
+.now b {
+  color: var(--yel);
+  font-weight: 500;
+  display: inline-block;
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+.now b.swap {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.radar {
+  list-style: none;
+  margin: 0 auto 56px;
+  padding: 0 clamp(20px, 5vw, 72px);
+  max-width: 1280px;
+}
+.radar li {
+  display: grid;
+  grid-template-columns: 60px 1fr 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-top: 1px solid rgba(245, 240, 232, 0.25);
+}
+.radar li:last-child {
+  border-bottom: 1px solid rgba(245, 240, 232, 0.25);
+}
+.radar li:hover h3 {
+  color: var(--yel);
+}
+.radar h3 {
+  font-size: clamp(1.3rem, 2.8vw, 2.2rem);
+  transition: color 0.3s;
+}
+.radar p {
+  margin: 0;
+  color: var(--rose);
+}
+@media (max-width: 700px) {
+  .radar li {
+    grid-template-columns: 40px 1fr;
+  }
+  .radar p {
+    grid-column: 2;
+  }
+}

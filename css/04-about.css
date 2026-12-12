@@ -1,0 +1,57 @@
+/* ABOUT / PROFILE SNAPSHOT */
+#about {
+  background: var(--yel);
+  color: var(--ink);
+}
+.big {
+  font-size: clamp(2.4rem, 6.5vw, 5.5rem);
+  color: var(--bur);
+}
+.snap {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(24px, 5vw, 80px);
+  margin-top: 48px;
+  align-items: start;
+}
+.lead {
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  line-height: 1.25;
+  color: var(--bur);
+  margin: 0;
+}
+.sheet {
+  margin: 0;
+  border-top: 3px solid var(--bur);
+}
+.sheet > div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(101, 15, 24, 0.35);
+}
+.sheet dt {
+  color: var(--bur);
+  padding-top: 3px;
+}
+.sheet dd {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.sheet .goal dd {
+  font-family: var(--head);
+  text-transform: uppercase;
+  color: var(--bur);
+  font-size: 1.15rem;
+}
+@media (max-width: 860px) {
+  .snap {
+    grid-template-columns: 1fr;
+  }
+  .sheet > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
